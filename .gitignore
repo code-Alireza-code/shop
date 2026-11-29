@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Local secrets
+secrets.json
+
+# IDE
+.vscode/
+.idea/
