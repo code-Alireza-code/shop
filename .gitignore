@@ -17,3 +17,6 @@ secrets.json
 # IDE
 .vscode/
 .idea/
+
+# mac
+.DS_Store
