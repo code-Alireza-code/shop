@@ -33,8 +33,15 @@ Before running the project, make sure you have installed:
 ## Database Setup
 
 1. Make sure Microsoft SQL Server is running.
-2. Create a database named `Shop`.
-3. Execute the database schema scripts to create the required tables and relationships.
+2. Create the Database Schema:
+
+   Run the SQL script located at:
+
+```text
+database/schema.sql
+```
+
+This script creates the `Shop` database, including all tables, constraints, and foreign key relationships.
 
 The database contains the following tables:
 

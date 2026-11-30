@@ -1,0 +1,47 @@
+IF NOT EXISTS (SELECT name FROM sys.databases WHERE name = 'Shop')
+BEGIN
+    CREATE DATABASE Shop;
+END
+GO
+
+USE Shop;
+GO
+
+CREATE TABLE Categories (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Name NVARCHAR(100) NOT NULL,
+    Description NVARCHAR(500),
+    CreatedAt DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME()
+);
+GO
+
+CREATE TABLE Products (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Name NVARCHAR(200) NOT NULL,
+    Description NVARCHAR(MAX),
+    Price DECIMAL(18,2) NOT NULL CHECK (Price >= 0),
+    CategoryId INT NOT NULL,
+    SKU NVARCHAR(100) NOT NULL UNIQUE,
+    IsActive BIT NOT NULL DEFAULT 1,
+    CreatedAt DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
+    UpdatedAt DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
+
+    CONSTRAINT FK_Products_Categories
+        FOREIGN KEY (CategoryId)
+        REFERENCES Categories(Id)
+        ON DELETE NO ACTION
+);
+GO
+
+CREATE TABLE Inventory (
+    ProductId INT PRIMARY KEY,
+    Quantity INT NOT NULL CHECK (Quantity >= 0),
+    UpdatedAt DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
+
+    CONSTRAINT FK_Inventory_Products
+        FOREIGN KEY (ProductId)
+        REFERENCES Products(Id)
+        ON DELETE NO ACTION
+);
+GO
+

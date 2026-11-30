@@ -10,6 +10,7 @@ obj/
 .env
 .env.*
 !.env.example
+appsettings.development.json
 
 # Local secrets
 secrets.json
@@ -18,5 +19,6 @@ secrets.json
 .vscode/
 .idea/
 
-# mac
+# macOS
 .DS_Store
+
