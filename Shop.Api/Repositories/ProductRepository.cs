@@ -184,7 +184,8 @@ public class ProductRepository(SqlConnectionFactory connectionFactory) : IProduc
 
     command.Parameters.Add("@id", SqlDbType.Int).Value = id;
     command.Parameters.Add("@name", SqlDbType.NVarChar, 200).Value = Name;
-    command.Parameters.Add("@description", SqlDbType.NVarChar, -1).Value = Description;
+    command.Parameters.Add("@description", SqlDbType.NVarChar, -1).Value =
+      (object?)Description ?? DBNull.Value;
     command.Parameters.Add("@categoryId", SqlDbType.Int).Value = CategoryId;
     command.Parameters.Add("@SKU", SqlDbType.NVarChar, 50).Value = SKU;
     var priceParameter = command.Parameters.Add("@price", SqlDbType.Decimal);
@@ -192,14 +193,21 @@ public class ProductRepository(SqlConnectionFactory connectionFactory) : IProduc
     priceParameter.Precision = 18;
     priceParameter.Value = Price;
 
-    await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-
-    if (!await reader.ReadAsync(cancellationToken))
+    try
     {
-      return null;
-    }
+      await using var reader = await command.ExecuteReaderAsync(cancellationToken);
 
-    return MapProduct(reader);
+      if (!await reader.ReadAsync(cancellationToken))
+      {
+        return null;
+      }
+
+      return MapProduct(reader);
+    }
+    catch (SqlException exception) when (exception.Number is 2601 or 2627)
+    {
+      throw new DuplicateSkuException();
+    }
   }
 
   public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken)

@@ -1,5 +1,6 @@
 using Shop.Api.DTOs.Inventory;
 using Shop.Api.Entities;
+using Shop.Api.Exceptions;
 using Shop.Api.Repositories.Interfaces;
 using Shop.Api.Services.Interfaces;
 
@@ -46,13 +47,30 @@ public class InventoryService(
       );
     }
 
-    var newInventory = await inventoryRepository.CreateAsync(
-      request.ProductId,
-      request.Quantity,
-      cancellationToken
-    );
+    try
+    {
+      var newInventory = await inventoryRepository.CreateAsync(
+        request.ProductId,
+        request.Quantity,
+        cancellationToken
+      );
 
-    return ServiceResult<InventoryResponse>.Success(MapInventoryResponse(newInventory));
+      return ServiceResult<InventoryResponse>.Success(MapInventoryResponse(newInventory));
+    }
+    catch (InventoryAlreadyExistsException)
+    {
+      return ServiceResult<InventoryResponse>.Failure(
+        "Inventory for this product already exists.",
+        ServiceErrorCode.InventoryAlreadyExists
+      );
+    }
+    catch (InventoryProductNotFoundException)
+    {
+      return ServiceResult<InventoryResponse>.Failure(
+        "The specified product does not exist.",
+        ServiceErrorCode.ProductNotFound
+      );
+    }
   }
 
   public async Task<IReadOnlyList<InventoryResponse>> GetAllAsync(

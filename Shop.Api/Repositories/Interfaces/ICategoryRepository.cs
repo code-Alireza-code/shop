@@ -10,6 +10,13 @@ public interface ICategoryRepository
 
   Task<Category> CreateAsync(string name, string? description, CancellationToken cancellationToken);
 
+  Task<Category?> UpdateAsync(
+    int id,
+    string name,
+    string? description,
+    CancellationToken cancellationToken
+  );
+
   Task<bool> ExistsAsync(int categoryId, CancellationToken cancellationToken);
 
   Task<bool> DeleteAsync(int id, CancellationToken cancellationToken);

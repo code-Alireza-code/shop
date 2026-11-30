@@ -1,6 +1,6 @@
 # Shop.Api
 
-Shop.Api is a RESTful Web API built with ASP.NET Core and .NET 10.
+Shop.Api is a RESTful Web API built with ASP.NET Core and .NET 11.
 
 It provides endpoints for managing product categories, products, and inventory in an e-commerce system.
 
@@ -11,11 +11,10 @@ It provides endpoints for managing product categories, products, and inventory i
 - Inventory management
 - Input validation and centralized exception handling
 - SQL Server integration using ADO.NET
-- Health check endpoint
 
 ## Tech Stack
 
-- **Framework:** ASP.NET Core 10
+- **Framework:** ASP.NET Core 11
 - **Language:** C# 14
 - **Database:** Microsoft SQL Server
 - **Data Access:** ADO.NET (`Microsoft.Data.SqlClient`)
@@ -26,7 +25,7 @@ It provides endpoints for managing product categories, products, and inventory i
 
 Before running the project, make sure you have installed:
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0)
 - Microsoft SQL Server
 - A SQL Server client (e.g. DbGate)
 
@@ -38,7 +37,7 @@ Before running the project, make sure you have installed:
    Run the SQL script located at:
 
 ```text
-database/schema.sql
+Shop.Api/Database/schema.sql
 ```
 
 This script creates the `Shop` database, including all tables, constraints, and foreign key relationships.

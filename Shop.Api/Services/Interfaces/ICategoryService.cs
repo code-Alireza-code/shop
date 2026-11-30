@@ -13,5 +13,11 @@ public interface ICategoryService
     CancellationToken cancellationToken
   );
 
+  Task<CategoryResponse?> UpdateAsync(
+    int id,
+    UpdateCategoryRequest request,
+    CancellationToken cancellationToken
+  );
+
   Task<ServiceResult<bool>> DeleteAsync(int id, CancellationToken cancellationToken);
 }

@@ -60,6 +60,32 @@ public class CategoryService(ICategoryRepository categoryRepository) : ICategory
     );
   }
 
+  public async Task<CategoryResponse?> UpdateAsync(
+    int id,
+    UpdateCategoryRequest request,
+    CancellationToken cancellationToken
+  )
+  {
+    var category = await categoryRepository.UpdateAsync(
+      id,
+      request.Name,
+      request.Description,
+      cancellationToken
+    );
+
+    if (category is null)
+    {
+      return null;
+    }
+
+    return new CategoryResponse(
+      category.Id,
+      category.Name,
+      category.Description,
+      category.CreatedAt
+    );
+  }
+
   public async Task<ServiceResult<bool>> DeleteAsync(int id, CancellationToken cancellationToken)
   {
     try

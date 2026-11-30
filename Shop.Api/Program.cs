@@ -29,7 +29,7 @@ builder.Services.AddOpenApi(options =>
         Title = "Shop.Api",
         Version = "v1",
         Description = """
-          A RESTful Shop app API built with ASP.NET Core and .NET 10.
+          A RESTful Shop app API built with ASP.NET Core and .NET 11.
 
           Provides endpoints for managing product categories,
           products, and inventory.

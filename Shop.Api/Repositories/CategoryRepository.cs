@@ -110,6 +110,46 @@ public class CategoryRepository(SqlConnectionFactory connectionFactory) : ICateg
     };
   }
 
+  public async Task<Category?> UpdateAsync(
+    int id,
+    string name,
+    string? description,
+    CancellationToken cancellationToken
+  )
+  {
+    await using var connection = connectionFactory.CreateConnection();
+    await connection.OpenAsync(cancellationToken);
+
+    const string sql = """
+      UPDATE Categories
+      SET Name = @name,
+          Description = @description
+      OUTPUT INSERTED.Id, INSERTED.Name, INSERTED.Description, INSERTED.CreatedAt
+      WHERE Id = @id;
+      """;
+
+    await using var command = new SqlCommand(sql, connection);
+    command.Parameters.Add("@id", SqlDbType.Int).Value = id;
+    command.Parameters.Add("@name", SqlDbType.NVarChar, 100).Value = name;
+    command.Parameters.Add("@description", SqlDbType.NVarChar, 500).Value =
+      (object?)description ?? DBNull.Value;
+
+    await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+
+    if (!await reader.ReadAsync(cancellationToken))
+    {
+      return null;
+    }
+
+    return new Category
+    {
+      Id = reader.GetInt32(0),
+      Name = reader.GetString(1),
+      Description = reader.IsDBNull(2) ? null : reader.GetString(2),
+      CreatedAt = reader.GetDateTime(3),
+    };
+  }
+
   public async Task<bool> ExistsAsync(int categoryId, CancellationToken cancellationToken)
   {
     await using var connection = connectionFactory.CreateConnection();

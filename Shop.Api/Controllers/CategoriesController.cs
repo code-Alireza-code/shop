@@ -49,6 +49,18 @@ public class CategoriesController(ICategoryService categoryService) : Controller
     );
   }
 
+  [HttpPut("{id:int}")]
+  public async Task<ActionResult<CategoryResponse>> Update(
+    int id,
+    UpdateCategoryRequest request,
+    CancellationToken cancellationToken
+  )
+  {
+    var category = await categoryService.UpdateAsync(id, request, cancellationToken);
+
+    return category is null ? NotFound() : Ok(category);
+  }
+
   [HttpDelete("{id:int}")]
   public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
   {

@@ -2,6 +2,7 @@ using System.Data;
 using Microsoft.Data.SqlClient;
 using Shop.Api.Data;
 using Shop.Api.Entities;
+using Shop.Api.Exceptions;
 using Shop.Api.Repositories.Interfaces;
 
 namespace Shop.Api.Repositories;
@@ -37,14 +38,25 @@ public class InventoryRepository(SqlConnectionFactory connectionFactory) : IInve
     command.Parameters.Add("@productId", SqlDbType.Int).Value = productId;
     command.Parameters.Add("@quantity", SqlDbType.Int).Value = quantity;
 
-    await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-
-    if (!await reader.ReadAsync(cancellationToken))
+    try
     {
-      throw new InvalidOperationException("Inventory record was not returned after creation.");
-    }
+      await using var reader = await command.ExecuteReaderAsync(cancellationToken);
 
-    return MapInventory(reader);
+      if (!await reader.ReadAsync(cancellationToken))
+      {
+        throw new InvalidOperationException("Inventory record was not returned after creation.");
+      }
+
+      return MapInventory(reader);
+    }
+    catch (SqlException exception) when (exception.Number is 2601 or 2627)
+    {
+      throw new InventoryAlreadyExistsException();
+    }
+    catch (SqlException exception) when (exception.Number == 547)
+    {
+      throw new InventoryProductNotFoundException();
+    }
   }
 
   public async Task<IReadOnlyList<Inventory>> GetAllAsync(CancellationToken cancellationToken)

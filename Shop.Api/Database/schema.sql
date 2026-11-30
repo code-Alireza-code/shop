@@ -7,6 +7,7 @@ GO
 USE Shop;
 GO
 
+IF OBJECT_ID(N'dbo.Categories', N'U') IS NULL
 CREATE TABLE Categories (
     Id INT IDENTITY(1,1) PRIMARY KEY,
     Name NVARCHAR(100) NOT NULL,
@@ -15,6 +16,7 @@ CREATE TABLE Categories (
 );
 GO
 
+IF OBJECT_ID(N'dbo.Products', N'U') IS NULL
 CREATE TABLE Products (
     Id INT IDENTITY(1,1) PRIMARY KEY,
     Name NVARCHAR(200) NOT NULL,
@@ -33,6 +35,7 @@ CREATE TABLE Products (
 );
 GO
 
+IF OBJECT_ID(N'dbo.Inventory', N'U') IS NULL
 CREATE TABLE Inventory (
     ProductId INT PRIMARY KEY,
     Quantity INT NOT NULL CHECK (Quantity >= 0),
